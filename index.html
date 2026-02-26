@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cha-Cha Technique</title>
+    <style>
+        /* BASE STYLES - No external dependencies */
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #f43f5e;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            background: #020617;
+        }
+
+        h1 { margin: 0; color: var(--primary); letter-spacing: 2px; font-size: 1.5rem; }
+
+        /* TAB NAVIGATION */
+        nav {
+            display: flex;
+            background: #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 5px;
+            border: none;
+            background: none;
+            color: var(--text-dim);
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        /* CONTENT SECTIONS */
+        main { padding: 15px; padding-bottom: 80px; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+
+        /* DANCE FLOOR & ANIMATION */
+        .floor {
+            width: 100%;
+            height: 200px;
+            background: #0f172a;
+            border-radius: 10px;
+            position: relative;
+            margin: 15px 0;
+            border: 2px dashed #334155;
+            overflow: hidden;
+        }
+
+        .foot {
+            position: absolute;
+            width: 40px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* BEAT INDICATORS */
+        .beat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .beat {
+            width: 45px;
+            height: 45px;
+            background: #334155;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .beat.active {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            transform: scale(1.1);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .footer-note {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #020617;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CHA-CHA TECHNIQUE</h1>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="openTab(event, 'basics')">BASICS</button>
+    <button class="tab-btn" onclick="openTab(event, 'timing')">TIMING</button>
+    <button class="tab-btn" onclick="openTab(event, 'posture')">POSTURE</button>
+</nav>
+
+<main>
+    <!-- BASICS -->
+    <div id="basics" class="section active">
+        <div class="card">
+            <h3>Footwork Pattern</h3>
+            <div class="floor" id="danceFloor">
+                <!-- Left Foot SVG -->
+                <svg id="leftFoot" class="foot" style="left:35%; bottom:20%;" viewBox="0 0 100 150">
+                    <path fill="#3b82f6" d="M50,0 C20,0 0,30 0,75 C0,120 20,150 50,150 C80,150 100,120 100,75 C100,30 80,0 50,0 Z" />
+                    <text x="50" y="90" fill="white" text-anchor="middle" font-weight="bold" font-size="40">L</text>
+                </svg>
+                <!-- Right Foot SVG -->
+                <svg id="rightFoot" class="foot" style="right:35%; bottom:20%;" viewBox="0 0 100 150">
+                    <path fill="#f43f5e" d="M50,0 C20,0 0,30 0,75 C0,120 20,150 50,150 C80,150 100,120 100,75 C100,30 80,0 50,0 Z" />
+                    <text x="50" y="90" fill="white" text-anchor="middle" font-weight="bold" font-size="40">R</text>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-dim);">The "Break" happens on Beat 2. Follow the sequence: 2, 3, 4-&-1.</p>
+            <button class="btn-action" onclick="playSteps()">DEMO SEQUENCE</button>
+        </div>
+    </div>
+
+    <!-- TIMING -->
+    <div id="timing" class="section">
+        <div class="card">
+            <h3>Rhythm & Beats</h3>
+            <div class="beat-row">
+                <div id="b1" class="beat">1</div>
+                <div id="b2" class="beat">2</div>
+                <div id="b3" class="beat">3</div>
+                <div id="b4" class="beat" style="font-size: 10px;">4 &</div>
+            </div>
+            <div style="margin-top:25px; padding: 15px; background: rgba(244,63,94,0.1); border-radius: 8px; text-align: center;">
+                <p id="count-text" style="color: var(--primary); font-weight: bold; margin:0;">Wait for beat...</p>
+            </div>
+            <button class="btn-action" style="background:#334155;" onclick="toggleMetro()" id="metroBtn">START RHYTHM</button>
+        </div>
+    </div>
+
+    <!-- POSTURE -->
+    <div id="posture" class="section">
+        <div class="card">
+            <h4 style="color:var(--primary); margin-top:0;">1. Cuban Motion</h4>
+            <p style="font-size: 0.85rem;">The hip action comes from the straightening and bending of the knees. Step onto a flat foot with a straight knee on the beat.</p>
+        </div>
+        <div class="card">
+            <h4 style="color:var(--primary); margin-top:0;">2. Connection</h4>
+            <p style="font-size: 0.85rem;">Maintain "Tone" in the arms. Do not let your elbows go behind your back. Keep your weight slightly forward.</p>
+        </div>
+    </div>
+</main>
+
+<div class="footer-note">SCANNED VIA QR CODE • DANCE INSTRUCTOR V1.0</div>
+
+<script>
+    // Tab Switching
+    function openTab(evt, tabName) {
+        let i, sections, tabButtons;
+        sections = document.getElementsByClassName("section");
+        for (i = 0; i < sections.length; i++) sections[i].classList.remove("active");
+        tabButtons = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tabButtons.length; i++) tabButtons[i].classList.remove("active");
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Animation Logic
+    let isMoving = false;
+    function playSteps() {
+        if (isMoving) return;
+        isMoving = true;
+        const L = document.getElementById('leftFoot');
+        const R = document.getElementById('rightFoot');
+
+        // Step 2: L forward
+        setTimeout(() => { L.style.transform = "translateY(-60px)"; }, 500);
+        // Step 3: R replace
+        setTimeout(() => { L.style.transform = "translateY(0)"; }, 1500);
+        // Step 4&1: Chasse (Side)
+        setTimeout(() => { 
+            R.style.transform = "translateX(40px)"; 
+            L.style.transform = "translateX(20px)";
+        }, 2200);
+        setTimeout(() => { 
+            R.style.transform = "translateX(0)"; 
+            L.style.transform = "translateX(0)";
+            isMoving = false;
+        }, 3500);
+    }
+
+    // Rhythm Logic
+    let metroId = null;
+    let count = 1;
+    const counts = ["ONE", "TWO (Break!)", "THREE", "CHA-CHA"];
+
+    function toggleMetro() {
+        const btn = document.getElementById('metroBtn');
+        const txt = document.getElementById('count-text');
+        
+        if (metroId) {
+            clearInterval(metroId);
+            metroId = null;
+            btn.innerText = "START RHYTHM";
+            txt.innerText = "Wait for beat...";
+            document.querySelectorAll('.beat').forEach(b => b.classList.remove('active'));
+        } else {
+            btn.innerText = "STOP";
+            metroId = setInterval(() => {
+                document.querySelectorAll('.beat').forEach(b => b.classList.remove('active'));
+                document.getElementById('b' + count).classList.add('active');
+                txt.innerText = counts[count-1];
+                count = count >= 4 ? 1 : count + 1;
+            }, 700);
+        }
+    }
+</script>
+
+</body>
+</html>
